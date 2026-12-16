@@ -19,6 +19,7 @@ export function AmbientVideo({
   objectPosition,
   hover = false,
   manual = false,
+  contain = false,
   className,
 }: {
   src: string;
@@ -31,6 +32,11 @@ export function AmbientVideo({
   hover?: boolean;
   /** Affiche le poster et un bouton de lecture au lieu de démarrer automatiquement. */
   manual?: boolean;
+  /**
+   * La vidéo occupe toute la hauteur du cadre (format vertical) au lieu d’être
+   * recadrée par object-cover : aucun contenu perdu, marges latérales atténuées.
+   */
+  contain?: boolean;
   className?: string;
 }) {
   const holderRef = useRef<HTMLDivElement>(null);
@@ -110,8 +116,12 @@ export function AmbientVideo({
           preload="metadata"
           poster={poster}
           aria-hidden="true"
-          style={objectPosition ? { objectPosition } : undefined}
-          className={cn("absolute inset-0 size-full object-cover motion-reduce:hidden", className)}
+          style={objectPosition && !contain ? { objectPosition } : undefined}
+          className={cn(
+            "absolute inset-0 size-full motion-reduce:hidden",
+            contain ? "object-contain" : "object-cover",
+            className,
+          )}
         >
           <source src={src} type="video/mp4" />
         </video>

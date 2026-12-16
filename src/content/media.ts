@@ -87,11 +87,15 @@ export const VIDEOS = {
     title: "Nabi Event Session — extraits vidéo",
   },
   "nabi-content-session": {
-    src: "/media/videos/content-session.mp4",
+    src: "/media/videos/content-session-fit.mp4",
     poster: SERVICE_PHOTOS["nabi-content-session"].src,
     title: "Nabi Content Session — illustration vidéo",
     heading: "Session de production",
     caption: "Illustration générée par IA — non contractuelle",
     manual: true,
+    /** Montage vertical : on l’affiche en entier, pleine hauteur, plutôt que recadré. */
+    fit: "portrait" as const,
+    /** La vidéo démarre seule (sans son) au lieu d’attendre un clic : elle est lisible d’emblée. */
+    autoStart: true,
   },
 } as const;

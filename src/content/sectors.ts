@@ -69,6 +69,11 @@ export const SECTORS: Sector[] = [
     services: ["Diagnostic & Strategy", "Print & Visuals", "Social Media Management"],
     palette: { from: "#161616", to: "#3a3a36", ink: "#f2f1ed" },
     motif: "rings",
+    photo: {
+      src: "/media/photos/sector-services-b2b.avif",
+      alt: "Entrepreneur en polo blanc, ordinateur portable à la main, dans un espace de travail éclairé en violet",
+      position: "50% 50%",
+    },
   },
   {
     name: "Hospitalité & tourisme",

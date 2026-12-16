@@ -56,6 +56,11 @@ export const SECTORS: Sector[] = [
     services: ["Content Session", "Social Media Management"],
     palette: { from: "#f2f1ed", to: "#b87ce2", ink: "#161616" },
     motif: "grid",
+    photo: {
+      src: "/media/photos/sector-lifestyle-beaute.avif",
+      alt: "Rituel de soins en peignoir : plateau argenté de produits coréens — Anua, Torriden, Medicube — révélé sous une cloche de service",
+      position: "50% 50%",
+    },
   },
   {
     name: "Services B2B",

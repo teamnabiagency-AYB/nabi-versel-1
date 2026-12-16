@@ -5,6 +5,8 @@ export type Sector = {
   services: string[];
   palette: { from: string; to: string; ink: string };
   motif: "orbit" | "rings" | "stack" | "grid" | "arc" | "dots";
+  /** Photo réelle du secteur. Sans photo, le motif graphique reste affiché. */
+  photo?: { src: string; alt: string; position?: string };
 };
 
 export const SECTORS: Sector[] = [
@@ -15,6 +17,11 @@ export const SECTORS: Sector[] = [
     services: ["Event Session", "Content Session", "Social Media Management"],
     palette: { from: "#1c0a26", to: "#8c19b9", ink: "#f2f1ed" },
     motif: "arc",
+    photo: {
+      src: "/media/photos/sector-sport-evenements.avif",
+      alt: "Riders et organisateurs réunis sur une rampe pendant un événement de roller, poings levés",
+      position: "50% 38%",
+    },
   },
   {
     name: "Food & restauration",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type { Sector } from "@/content/sectors";
 
@@ -9,6 +10,24 @@ export function SectorArt({
   className?: string;
 }) {
   const { from, to, ink } = sector.palette;
+
+  /* Photo réelle disponible : elle remplace le motif graphique, sans changer le cadre. */
+  if (sector.photo) {
+    return (
+      <div className={cn("relative isolate overflow-hidden bg-ink", className)}>
+        <Image
+          src={sector.photo.src}
+          alt={sector.photo.alt}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+          style={{ objectPosition: sector.photo.position ?? "50% 50%" }}
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" aria-hidden="true" />
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn("relative isolate overflow-hidden", className)}

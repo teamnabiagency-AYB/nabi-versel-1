@@ -1,0 +1,34 @@
+# Dépendances (réinstallées par l'hébergeur)
+node_modules/
+
+# Sorties de build et caches
+.next/
+out/
+build/
+dist/
+.turbo/
+.npm-cache/
+
+# Déploiement local
+.deploy/
+.vercel/
+.netlify/
+
+# Sauvegardes de médias (copies locales, jamais publiées)
+.media-backups/
+
+# Secrets et configuration locale
+.env*.local
+.env
+
+# Fichiers système et temporaires
+.DS_Store
+*.log
+npm-debug.log*
+yarn-error.log*
+tsconfig.tsbuildinfo
+
+# Outils locaux exclus volontairement
+fonts/
+scripts/
+lead-finder/

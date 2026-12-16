@@ -1,0 +1,31 @@
+# Dépendances : Vercel les installe pendant le build
+node_modules
+
+# Sorties de build : reconstruites par Vercel. `out/` n'est PAS exclu
+# car next.config.ts peut produire un export statique.
+.next
+build
+dist
+.turbo
+.npm-cache
+tsconfig.tsbuildinfo
+
+# Dossiers de déploiement locaux
+.deploy
+.vercel
+.netlify
+
+# Sauvegardes locales de médias
+.media-backups
+
+# Secrets : configurés dans les variables d'environnement Vercel
+.env*.local
+.env
+
+# Fichiers système, logs, outils locaux
+.DS_Store
+*.log
+npm-debug.log*
+fonts
+scripts
+lead-finder

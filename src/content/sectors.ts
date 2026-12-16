@@ -82,5 +82,10 @@ export const SECTORS: Sector[] = [
     services: ["Event Session", "Content Session", "Print & Visuals"],
     palette: { from: "#6d108f", to: "#b87ce2", ink: "#f2f1ed" },
     motif: "dots",
+    photo: {
+      src: "/media/photos/sector-hospitalite-tourisme.avif",
+      alt: "Détails d’hôtel : brochure posée sur un fauteuil, clochette de réception en laiton et réceptionniste au téléphone",
+      position: "50% 50%",
+    },
   },
 ];

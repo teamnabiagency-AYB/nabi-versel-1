@@ -1,0 +1,59 @@
+export type Sector = {
+  name: string;
+  categories: string[];
+  description: string;
+  services: string[];
+  palette: { from: string; to: string; ink: string };
+  motif: "orbit" | "rings" | "stack" | "grid" | "arc" | "dots";
+};
+
+export const SECTORS: Sector[] = [
+  {
+    name: "Sport & événements",
+    categories: ["Vidéo", "Social Media", "Création de contenu"],
+    description: "Tournois, compétitions, activations : coulisses, moments forts et contenus diffusés pendant que l’événement vit encore.",
+    services: ["Event Session", "Content Session", "Social Media Management"],
+    palette: { from: "#1c0a26", to: "#8c19b9", ink: "#f2f1ed" },
+    motif: "arc",
+  },
+  {
+    name: "Food & restauration",
+    categories: ["Création de contenu", "Vidéo", "Branding"],
+    description: "Menus, plats signatures, ambiance : des contenus qui donnent envie avant même la première bouchée.",
+    services: ["Content Session", "Print & Visuals", "Social Media Management"],
+    palette: { from: "#8c19b9", to: "#e9d9f5", ink: "#161616" },
+    motif: "orbit",
+  },
+  {
+    name: "Retail & boutiques",
+    categories: ["Branding", "Social Media", "Print"],
+    description: "Vitrines, nouveautés, offres : une présence cohérente en ligne comme en point de vente.",
+    services: ["Print & Visuals", "Content Session", "Social Media Management"],
+    palette: { from: "#b87ce2", to: "#f2f1ed", ink: "#161616" },
+    motif: "stack",
+  },
+  {
+    name: "Lifestyle & beauté",
+    categories: ["Création de contenu", "Vidéo", "Campagnes"],
+    description: "Rituels, nouveautés, coulisses : des formats courts qui installent une esthétique reconnaissable.",
+    services: ["Content Session", "Social Media Management"],
+    palette: { from: "#f2f1ed", to: "#b87ce2", ink: "#161616" },
+    motif: "grid",
+  },
+  {
+    name: "Services B2B",
+    categories: ["Stratégie", "Social Media", "Branding"],
+    description: "Expertise, preuves, clarté : une communication qui rassure les clients avant le premier rendez-vous.",
+    services: ["Diagnostic & Strategy", "Print & Visuals", "Social Media Management"],
+    palette: { from: "#161616", to: "#3a3a36", ink: "#f2f1ed" },
+    motif: "rings",
+  },
+  {
+    name: "Hospitalité & tourisme",
+    categories: ["Vidéo", "Création de contenu", "Campagnes"],
+    description: "Lieux, expériences, détails : raconter une destination au-delà de la photo d’accueil.",
+    services: ["Event Session", "Content Session", "Print & Visuals"],
+    palette: { from: "#6d108f", to: "#b87ce2", ink: "#f2f1ed" },
+    motif: "dots",
+  },
+];

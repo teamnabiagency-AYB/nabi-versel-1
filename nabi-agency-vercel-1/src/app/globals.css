@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+/* ============================================================
+   NABI AGENCY — DESIGN SYSTEM
+   Palette officielle : #8C19B9 / #B87CE2 / #161616 / #F2F1ED
+   Typographies : LOUBAG (titres de marque) · MONTSERRAT (fonctionnel)
+   LOUBAG est remplacé provisoirement par Bricolage Grotesque
+   (voir README — remplacer dès réception du fichier original).
+   ============================================================ */
+
+@theme {
+  --color-paper: #f2f1ed;
+  --color-paper-soft: #f8f7f3;
+  --color-paper-deep: #e9e7e0;
+  --color-ink: #161616;
+  --color-ink-soft: #242424;
+  --color-ink-mute: #4b4b47;
+  --color-muted: #6f6e67;
+  --color-line: #d9d7ce;
+  --color-violet: #8c19b9;
+  --color-violet-deep: #6d108f;
+  --color-lilac: #b87ce2;
+  --color-lilac-soft: #e9d9f5;
+
+  --font-sans: var(--font-montserrat), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-instrument), "Times New Roman", Times, serif;
+
+  --text-hero: clamp(2.7rem, 6.2vw, 5.9rem);
+  --text-hero--line-height: 0.94;
+  --text-display: clamp(2.1rem, 4.3vw, 3.9rem);
+  --text-display--line-height: 0.98;
+  --text-title: clamp(1.55rem, 2.5vw, 2.35rem);
+  --text-title--line-height: 1.05;
+  --text-eyebrow: 0.72rem;
+  --text-eyebrow--line-height: 1.2;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--color-violet); color: #fff; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-inline: clamp(1.15rem, 4vw, 4rem);
+  }
+
+  .shell-tight {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: clamp(1.15rem, 4vw, 4rem);
+  }
+
+  .rule { border-top: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent); }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-mute);
+  }
+
+  .eyebrow-dot::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--color-violet);
+    flex: none;
+  }
+
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .balance { text-wrap: balance; }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.055;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .hairline-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-ink) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 7%, transparent) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .dark-grid {
+    background-image:
+      linear-gradient(to right, rgba(242, 241, 237, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(242, 241, 237, 0.07) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .link-underline {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 2px;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform-origin: right;
+    transform: scaleX(1);
+    transition: transform 0.5s var(--ease-expo);
+  }
+  .link-underline:hover::after { transform: scaleX(0); transform-origin: left; }
+
+  .field {
+    width: 100%;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+    background: transparent;
+    border-radius: 0.65rem;
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .field::placeholder { color: color-mix(in srgb, var(--color-ink) 40%, transparent); }
+  .field:hover { border-color: color-mix(in srgb, var(--color-ink) 34%, transparent); }
+  .field:focus { outline: none; border-color: var(--color-violet); background: #fff; }
+  .field[aria-invalid='true'] { border-color: #b3261e; }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+@layer utilities {
+  /* Contenu visible par défaut : l’animation ne s’active que si JS et mouvement sont disponibles. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    [data-reveal].is-visible { opacity: 1; transform: none; }
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-ink) 30%, transparent);
+    color: transparent;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+
+  .animate-float { animation: float 9s ease-in-out infinite; }
+  .animate-spin-slow { animation: spin 26s linear infinite; }
+
+  .clip-reveal { animation: clipReveal 1.1s var(--ease-expo) both; }
+  .rise { animation: rise 1s var(--ease-expo) both; }
+  .hero-zoom { transform: scale(1.015); transform-origin: 58% 42%; }
+
+  .hero-enter {
+    animation: heroEnter 1.05s var(--ease-expo) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  .panel-swap { animation: panelSwap 0.5s var(--ease-expo) both; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes clipReveal {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(20px); }
+  to { clip-path: inset(0 0 -10% 0); transform: translateY(0); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes panelSwap {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom,
+  .marquee-track,
+  .animate-float,
+  .animate-spin-slow,
+  .clip-reveal,
+  .rise { animation: none; }
+  .hero-zoom { transform: none; }
+  .hero-enter { animation: none; opacity: 1; transform: none; }
+  .panel-swap { animation: none; }
+}

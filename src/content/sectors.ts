@@ -30,6 +30,11 @@ export const SECTORS: Sector[] = [
     services: ["Content Session", "Print & Visuals", "Social Media Management"],
     palette: { from: "#8c19b9", to: "#e9d9f5", ink: "#161616" },
     motif: "orbit",
+    photo: {
+      src: "/media/photos/sector-food-restauration.avif",
+      alt: "Cocktail aux fruits rouges tenu devant un plan de localisation du restaurant Mitre, avec la terrasse en médaillon",
+      position: "50% 46%",
+    },
   },
   {
     name: "Retail & boutiques",

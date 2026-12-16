@@ -43,6 +43,11 @@ export const SECTORS: Sector[] = [
     services: ["Print & Visuals", "Content Session", "Social Media Management"],
     palette: { from: "#b87ce2", to: "#f2f1ed", ink: "#161616" },
     motif: "stack",
+    photo: {
+      src: "/media/photos/sector-retail-boutiques.avif",
+      alt: "Captation vidéo dans une boutique de streetwear : téléphone sur trépied face aux portants de sweats",
+      position: "50% 50%",
+    },
   },
   {
     name: "Lifestyle & beauté",

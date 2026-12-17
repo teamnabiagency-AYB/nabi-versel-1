@@ -69,6 +69,8 @@ export type Offer = {
   priceLabel: string;
   priceNote?: string;
   delay?: string;
+  /** Titre de la carte « axes d’analyse » lorsqu’il diffère du constat par défaut. */
+  headline?: string;
   audience: string[];
   problem: { title: string; text: string; points: string[] };
   solution: { title: string; text: string; points: string[] };
@@ -94,40 +96,46 @@ const OFFER_DATA: Offer[] = [
     shortName: "Diagnostic & Strategy",
     family: "strategie",
     familyName: "Stratégie & conseil",
-    kicker: "Diagnostic digital · Stratégie de contenu · Plan d’action",
+    kicker: "Diagnostic digital · Meta Ads · Stratégie d’acquisition",
     promise:
-      "Découvrez pourquoi vos réseaux sociaux ne vous apportent pas les résultats attendus — et repartez avec un plan d’action personnalisé.",
+      "Comprenez pourquoi votre présence digitale ne génère pas les résultats attendus et identifiez les meilleures opportunités pour développer votre activité.",
     summary:
-      "Un regard extérieur et structuré sur votre présence Instagram : ce qui fonctionne, ce qui bloque, et ce qu’il faut faire ensuite.",
+      "Un regard extérieur et structuré sur votre présence digitale : analyse de vos réseaux sociaux, évaluation de votre stratégie publicitaire (Meta Ads), identification des points de blocage et recommandations concrètes pour améliorer vos performances.",
     priceLabel: "1 290 MAD",
-    priceNote: "Diagnostic complet et session de restitution inclus",
-    delay: "5 jours ouvrés après réception des informations nécessaires",
+    priceNote: "Diagnostic complet et session de restitution inclus.",
+    delay: "5 jours ouvrés après réception des informations nécessaires.",
+    headline: "Nos axes d’analyse",
     audience: [
-      "Les entreprises qui publient régulièrement sans obtenir de résultats à la hauteur.",
-      "Les marques dont le profil ne reflète pas la qualité réelle de l’offre.",
-      "Les entrepreneurs qui veulent une base stratégique avant de produire du contenu.",
-      "Les équipes qui cherchent un plan clair à transmettre en interne.",
+      "Les entreprises qui investissent dans leur communication et leurs publicités sans obtenir les résultats attendus.",
+      "Les marques qui veulent savoir quelles campagnes tiennent leurs promesses.",
+      "Les entrepreneurs qui ont besoin d’un plan d’action clair, pas d’une liste de conseils.",
+      "Les équipes qui cherchent des bases stratégiques avant de produire davantage.",
     ],
     problem: {
       title: "Publier ne suffit pas.",
       text:
-        "Beaucoup d’entreprises investissent du temps dans leurs réseaux sociaux sans savoir ce qui bloque réellement : un positionnement flou, un profil peu lisible, des contenus qui ne parlent pas à la bonne audience ou une absence de calendrier.",
+        "Une part importante des entreprises investit du temps et du budget dans sa communication et ses publicités sans résultat à la hauteur. Le plus souvent, le blocage n’est pas le montant investi, mais la manière dont toute la mécanique est construite.",
       points: [
-        "Le profil ne dit pas clairement ce que vous vendez, ni à qui.",
-        "Les contenus se ressemblent et ne servent pas d’objectif précis.",
-        "La concurrence semble plus claire, plus régulière, mieux organisée.",
-        "Les décisions se prennent au ressenti, faute de repères concrets.",
+        "Un positionnement flou qui ne permet pas de se différencier.",
+        "Des contenus qui ne répondent pas aux attentes de la bonne audience.",
+        "Des campagnes publicitaires mal structurées ou sans objectif précis.",
+        "Un ciblage qui ne touche pas les bonnes personnes.",
+        "Un budget publicitaire investi sans véritable stratégie.",
+        "Une absence de suivi et d’analyse des performances.",
       ],
     },
     solution: {
-      title: "Un diagnostic qui débouche sur des décisions.",
+      title: "Une stratégie qui débouche sur des décisions.",
       text:
-        "Pendant cinq jours ouvrés, nous analysons votre compte, votre marché et votre communication, puis nous formalisons un plan d’action que vous pouvez appliquer immédiatement — seul ou avec nous.",
+        "Nabi Agency intervient comme partenaire stratégique : nous analysons l’ensemble de votre présence digitale, du compte Instagram au tunnel d’acquisition, pour identifier les leviers d’amélioration et décider ensemble de ce qu’il faut faire — et dans quel ordre. Cette offre couvre l’analyse et le conseil : la gestion et le lancement de vos campagnes restent entre vos mains, ou font l’objet d’un accompagnement distinct.",
       points: [
-        "Une lecture honnête de votre présence actuelle.",
-        "Des recommandations classées par priorité, pas une liste de bons conseils.",
-        "Un calendrier hebdomadaire prêt à utiliser.",
-        "Un échange de restitution pour décider de la suite.",
+        "Une analyse de votre présence digitale actuelle.",
+        "Un diagnostic de votre stratégie de contenu et de votre positionnement.",
+        "Un audit de votre stratégie publicitaire Meta Ads.",
+        "Des recommandations sur les audiences, les objectifs et les créations publicitaires.",
+        "Une stratégie d’acquisition et de conversion adaptée à votre activité.",
+        "Un plan d’action organisé par ordre de priorité.",
+        "Une session de restitution stratégique.",
       ],
     },
     includes: [
@@ -143,16 +151,16 @@ const OFFER_DATA: Offer[] = [
         title: "02 — Analyse concurrentielle",
         items: [
           "Étude de 2 à 3 concurrents directs.",
-          "Positionnement, types de contenus et forces de chacun.",
+          "Leurs stratégies de communication et leurs contenus.",
           "Opportunités de différenciation pour votre marque.",
         ],
       },
       {
-        title: "03 — Branding",
+        title: "03 — Branding & positionnement",
         items: [
           "Recommandations de bio et de mots-clés.",
           "Structure des Highlights et ton de communication.",
-          "Positionnement et recommandations visuelles.",
+          "Identité et positionnement de marque.",
         ],
       },
       {
@@ -164,50 +172,71 @@ const OFFER_DATA: Offer[] = [
         ],
       },
       {
-        title: "05 — Calendrier hebdomadaire",
+        title: "05 — Stratégie publicitaire Meta Ads",
         items: [
-          "Une structure de semaine qui alterne contenus éducatifs, engagement, offre et preuve sociale.",
-          "Un usage clair des stories dans votre rythme de publication.",
+          "Analyse de vos campagnes existantes lorsqu’elles sont disponibles.",
+          "Définition des objectifs, du ciblage et des audiences.",
+          "Recommandations de créations et répartition stratégique du budget.",
         ],
       },
       {
-        title: "06 — Banque d’idées",
+        title: "06 — Acquisition & conversion",
         items: [
-          "Des idées de contenu adaptées à votre activité, à votre audience et à vos objectifs.",
+          "Identifier les opportunités pour transformer votre audience en prospects.",
+          "Améliorer le parcours client : publicité, landing page, WhatsApp et tunnel de conversion.",
         ],
       },
       {
         title: "07 — Session de restitution",
         items: [
           "Un appel stratégique de 30 à 60 minutes avec un membre de Nabi Agency.",
-          "Vos questions, les priorités et les prochaines étapes.",
+          "Présentation des analyses, vos questions et les prochaines étapes.",
         ],
       },
     ],
     deliverables: [
-      "PDF stratégique complet",
-      "Analyse personnalisée de votre compte",
-      "Recommandations concrètes classées par priorité",
-      "Stratégie de contenu",
-      "Calendrier hebdomadaire recommandé",
-      "Banque d’idées personnalisées",
-      "Session stratégique de restitution",
+      "PDF stratégique complet.",
+      "Analyse personnalisée de votre présence digitale.",
+      "Analyse concurrentielle.",
+      "Recommandations de branding et de positionnement.",
+      "Stratégie de contenu et calendrier hebdomadaire recommandé.",
+      "Audit et recommandations stratégiques Meta Ads.",
+      "Recommandations d’acquisition et de conversion.",
+      "Banque d’idées personnalisées.",
+      "Session stratégique de restitution.",
     ],
     process: [
-      { step: "01", title: "Brief et accès", text: "Nous récupérons vos objectifs, votre contexte et l’accès à votre compte." },
-      { step: "02", title: "Diagnostic", text: "Analyse du profil, des contenus, de la concurrence et des points de friction." },
-      { step: "03", title: "Plan d’action", text: "Nous construisons la stratégie, le calendrier et la banque d’idées." },
-      { step: "04", title: "Restitution", text: "Nous parcourons le document ensemble et décidons des prochaines étapes." },
+      {
+        step: "01",
+        title: "Brief et collecte des informations",
+        text: "Compréhension de votre activité, vos objectifs et votre audience, puis récupération des informations nécessaires sur vos réseaux sociaux et vos campagnes publicitaires lorsqu’elles existent.",
+      },
+      {
+        step: "02",
+        title: "Diagnostic & analyse",
+        text: "Analyse de votre présence digitale, de votre contenu, de votre positionnement, de la concurrence et de vos performances publicitaires disponibles.",
+      },
+      {
+        step: "03",
+        title: "Construction de la stratégie",
+        text: "Élaboration des recommandations, de la stratégie de contenu, des axes Meta Ads et du plan d’action personnalisé.",
+      },
+      {
+        step: "04",
+        title: "Restitution stratégique",
+        text: "Présentation du diagnostic, explication des recommandations et définition des prochaines étapes lors d’un échange de 30 à 60 minutes.",
+      },
     ],
     faq: [
-      { q: "Le diagnostic fonctionne-t-il uniquement sur Instagram ?", a: "L’offre actuelle analyse en priorité le profil Instagram, qui reste le point de contact le plus consulté par vos prospects. Les principes de positionnement et de contenu s’appliquent ensuite à vos autres canaux." },
-      { q: "Que se passe-t-il après la restitution ?", a: "Vous repartez avec un document autonome. Si vous souhaitez déléguer la production et la gestion, nous pouvons poursuivre avec Social Media Management ou une Nabi Content Session." },
-      { q: "Ai-je besoin d’avoir déjà une audience ?", a: "Non. Le diagnostic sert justement à poser des bases claires avant de produire, ou à corriger une présence existante qui manque de cohérence." },
-      { q: "Combien de temps faut-il prévoir de mon côté ?", a: "Un échange de brief au démarrage et la session de restitution. Le reste du travail se fait de notre côté sur la base des informations transmises." },
+      { q: "Le diagnostic fonctionne-t-il uniquement sur Instagram ?", a: "L’analyse se concentre principalement sur Instagram, mais prend également en compte votre stratégie digitale globale et vos autres canaux de communication." },
+      { q: "Analysez-vous également les campagnes Meta Ads ?", a: "Oui. Nous analysons vos campagnes publicitaires existantes lorsque les informations nécessaires sont disponibles. Nous identifions les points d’amélioration et formulons des recommandations stratégiques adaptées à vos objectifs." },
+      { q: "Que se passe-t-il après la restitution ?", a: "Vous repartez avec un document stratégique complet et un plan d’action concret. Vous pouvez appliquer les recommandations vous-même ou faire appel à Nabi Agency pour vous accompagner dans leur mise en œuvre." },
+      { q: "Dois-je déjà avoir des campagnes publicitaires actives ?", a: "Non. Si vous n’avez jamais lancé de publicité, nous pouvons travailler sur une stratégie de départ adaptée à votre activité, votre audience et votre budget." },
+      { q: "Combien de temps faut-il prévoir de mon côté ?", a: "Quelques informations sur votre activité, vos objectifs et vos accès ou données nécessaires à l’analyse. Une session de restitution de 30 à 60 minutes est également prévue." },
     ],
-    cta: { label: "Analyser mon compte", hint: "Recevez votre diagnostic complet" },
+    cta: { label: "Analyser mon activité", hint: "Recevez votre diagnostic complet" },
     accent: "violet",
-    tags: ["Stratégie", "Instagram", "Diagnostic"],
+    tags: ["Stratégie", "Meta Ads", "Diagnostic"],
   },
 
   {

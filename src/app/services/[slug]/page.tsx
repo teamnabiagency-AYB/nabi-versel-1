@@ -157,7 +157,7 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
         <section className="shell pb-20 lg:pb-24">
           <div className="grid gap-5 lg:grid-cols-2">
             <div className="rounded-[1.5rem] border border-ink/12 bg-paper-soft p-7 lg:p-9">
-              <Eyebrow>Le constat</Eyebrow>
+              <Eyebrow>{offer.headline ? offer.headline : "Le constat"}</Eyebrow>
               <h2 className="mt-4 font-display text-[1.55rem] font-semibold leading-tight tracking-[-0.025em]">
                 {offer.problem.title}
               </h2>
